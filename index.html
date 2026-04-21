@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>uwufufake - clone battle arena</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="bg-orb bg-orb-a"></div>
+    <div class="bg-orb bg-orb-b"></div>
+
+    <header class="topbar">
+      <div class="brand">
+        <svg class="logo" viewBox="0 0 240 64" role="img" aria-label="uwufufake logo">
+          <rect x="2" y="2" width="236" height="60" rx="18" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.2)" />
+          <circle cx="24" cy="20" r="4" fill="#ffd27c" />
+          <circle cx="44" cy="20" r="4" fill="#ffd27c" />
+          <path d="M20 36 C26 48, 42 48, 48 36" fill="none" stroke="#ffd27c" stroke-width="3" stroke-linecap="round" />
+          <path d="M70 22 L86 22 L94 34 L102 22 L118 22" fill="none" stroke="#7be0c3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+          <text x="70" y="48" fill="#f6f4ef" font-family="Trebuchet MS, Segoe UI, sans-serif" font-size="26" font-weight="700">uwufufake</text>
+        </svg>
+        <p class="eyebrow">battle worlds inspired by uwufufu</p>
+      </div>
+      <nav class="topnav" aria-label="Primary">
+        <a href="#featured">Temi</a>
+        <a href="#arena">Arena</a>
+        <a href="#creator">Creator</a>
+      </nav>
+    </header>
+
+    <main class="shell">
+      <section class="hero panel">
+        <div class="hero-copy">
+          <p class="eyebrow">world cup duels</p>
+          <h2>Scegli chi passa il turno e incorona il vincitore.</h2>
+          <p>Un clone di uwufufu con tanti temi popolari, immagini per ogni sfidante e arena a schermo intero.</p>
+          <div class="hero-actions">
+            <button class="button primary" id="startRandom">Avvia partita casuale</button>
+            <button class="button secondary" id="jumpCreator">Crea un tema</button>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="hero-stat">
+            <span>Temi disponibili</span>
+            <strong id="worldCount">0</strong>
+          </div>
+          <div class="hero-stat">
+            <span>Arena</span>
+            <strong>Full screen</strong>
+          </div>
+          <div class="hero-stat">
+            <span>Formato</span>
+            <strong>Eliminazione diretta</strong>
+          </div>
+        </div>
+      </section>
+
+      <section id="featured" class="section-grid">
+        <div class="panel section-panel">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">browse worlds</p>
+              <h3>Temi in evidenza</h3>
+            </div>
+            <p class="section-note">Cartoni animati, Disney, tiktoker italiane, attrici, calciatori e altro.</p>
+          </div>
+          <div id="worldList" class="world-grid"></div>
+        </div>
+
+        <aside id="arena" class="panel arena-panel">
+          <div class="section-head compact">
+            <div>
+              <p class="eyebrow">arena</p>
+              <h3>Gioca ora</h3>
+            </div>
+            <div class="arena-actions">
+              <span id="battleProgress" class="badge">Nessuna partita caricata</span>
+              <button id="exitArena" class="button ghost hidden" type="button">Esci full screen</button>
+            </div>
+          </div>
+
+          <div id="arenaEmpty" class="empty-state">
+            <p>Seleziona un tema o avvia una partita casuale.</p>
+          </div>
+
+          <div id="arenaMatch" class="battle hidden">
+            <div class="battle-meta">
+              <span id="matchWorldName"></span>
+              <span id="roundLabel"></span>
+            </div>
+            <div class="battle-players">
+              <button class="battle-card" id="choiceLeft" type="button">
+                <img id="choiceLeftImage" class="battle-image" alt="Sfidante sinistro" loading="lazy" />
+                <span class="battle-tag">Sinistra</span>
+                <strong id="choiceLeftName"></strong>
+                <small id="choiceLeftDetail"></small>
+              </button>
+              <div class="versus">VS</div>
+              <button class="battle-card" id="choiceRight" type="button">
+                <img id="choiceRightImage" class="battle-image" alt="Sfidante destro" loading="lazy" />
+                <span class="battle-tag">Destra</span>
+                <strong id="choiceRightName"></strong>
+                <small id="choiceRightDetail"></small>
+              </button>
+            </div>
+            <div class="battle-footer">
+              <button class="button secondary" id="skipBattle" type="button">Skip</button>
+              <p id="battleHint">Scegli l'opzione che vuoi far passare.</p>
+            </div>
+          </div>
+
+          <div id="championPanel" class="champion hidden">
+            <img id="championImage" class="champion-image" alt="Vincitore" loading="lazy" />
+            <p class="eyebrow">winner</p>
+            <h4 id="championName"></h4>
+            <p id="championDetail"></p>
+            <button class="button primary full" id="playAgain" type="button">Gioca ancora</button>
+          </div>
+        </aside>
+      </section>
+
+      <section class="section-grid lower-grid">
+        <div id="creator" class="panel section-panel">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">creator</p>
+              <h3>Crea un nuovo tema</h3>
+            </div>
+            <p class="section-note">Una riga per sfidante. Formato: nome | dettaglio | url immagine (opzionale).</p>
+          </div>
+
+          <form id="creatorForm" class="creator-form">
+            <label>
+              <span>Titolo tema</span>
+              <input name="title" type="text" maxlength="60" placeholder="Esempio: Regine del pop" required />
+            </label>
+            <label>
+              <span>Prompt</span>
+              <input name="prompt" type="text" maxlength="90" placeholder="Esempio: Chi vince la sfida?" required />
+            </label>
+            <label class="full-span">
+              <span>Sfidanti</span>
+              <textarea
+                name="entries"
+                rows="8"
+                placeholder="Elisa Maino | TikToker italiana\nChiara Ferragni | Imprenditrice e creator"
+                required
+              ></textarea>
+            </label>
+            <div class="creator-actions full-span">
+              <button class="button primary" type="submit">Crea e gioca</button>
+              <p id="creatorMessage">Minimo 4 sfidanti unici. Se non passi una foto, viene generata automaticamente.</p>
+            </div>
+          </form>
+        </div>
+
+        <div class="panel section-panel">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">hall of fame</p>
+              <h3>Top picks</h3>
+            </div>
+            <p class="section-note">Classifica fittizia per ogni tema, aggiornata in base ai seed.</p>
+          </div>
+          <div id="hallOfFame" class="ranking-list"></div>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

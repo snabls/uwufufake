@@ -1,0 +1,722 @@
+:root {
+  color-scheme: dark;
+  --bg: #06101e;
+  --panel: rgba(8, 16, 31, 0.82);
+  --panel-border: rgba(255, 255, 255, 0.12);
+  --text: #f6f4ef;
+  --muted: #bec6d9;
+  --accent: #ffd27c;
+  --accent-2: #ff846f;
+  --accent-3: #7be0c3;
+  --shadow: 0 26px 70px rgba(0, 0, 0, 0.38);
+  --radius: 28px;
+  --display-font: "Trebuchet MS", "Segoe UI", sans-serif;
+  --body-font: "Segoe UI", "Trebuchet MS", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, rgba(255, 190, 85, 0.2), transparent 26%),
+    radial-gradient(circle at 85% 15%, rgba(123, 224, 195, 0.18), transparent 24%),
+    linear-gradient(135deg, #050913 0%, #0b1325 42%, #11192b 100%);
+  color: var(--text);
+  font-family: var(--body-font);
+  overflow-x: hidden;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.bg-orb {
+  position: fixed;
+  inset: auto;
+  border-radius: 999px;
+  filter: blur(30px);
+  pointer-events: none;
+  opacity: 0.35;
+}
+
+.bg-orb-a {
+  top: 4rem;
+  right: 8vw;
+  width: 18rem;
+  height: 18rem;
+  background: radial-gradient(circle, rgba(255, 111, 97, 0.8), transparent 68%);
+}
+
+.bg-orb-b {
+  bottom: 8vh;
+  left: 4vw;
+  width: 22rem;
+  height: 22rem;
+  background: radial-gradient(circle, rgba(123, 224, 195, 0.62), transparent 68%);
+}
+
+.topbar,
+.shell {
+  width: min(1180px, calc(100vw - 2rem));
+  margin: 0 auto;
+}
+
+.brand {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.logo {
+  width: min(360px, 72vw);
+  height: auto;
+  filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.35));
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 1rem;
+  padding: 1.25rem 0 0.75rem;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-family: var(--display-font);
+  letter-spacing: -0.03em;
+}
+
+h1 {
+  font-size: clamp(2rem, 4vw, 3.5rem);
+}
+
+h2 {
+  font-size: clamp(2rem, 5vw, 4.75rem);
+  line-height: 0.95;
+  max-width: 11ch;
+}
+
+h3 {
+  font-size: clamp(1.25rem, 2.8vw, 2rem);
+}
+
+h4 {
+  font-size: 1.6rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.25rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--accent);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.topnav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  color: var(--muted);
+}
+
+.topnav a {
+  padding: 0.65rem 0.9rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
+}
+
+.topnav a:hover {
+  border-color: var(--panel-border);
+  background: rgba(255, 255, 255, 0.04);
+  transform: translateY(-1px);
+}
+
+.shell {
+  display: grid;
+  gap: 1.25rem;
+  padding-bottom: 2.5rem;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(18px);
+  border-radius: var(--radius);
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(260px, 0.8fr);
+  gap: 1.25rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+}
+
+.hero-copy p:not(.eyebrow),
+.section-note,
+.battle-footer p,
+.creator-actions p,
+.champion p,
+.empty-state p,
+.ranking-subtext,
+.card-subtext {
+  color: var(--muted);
+}
+
+.hero-copy {
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+}
+
+.hero-actions,
+.creator-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.hero-card {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.hero-stat {
+  padding: 1rem 1.1rem;
+  border-radius: 22px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.03));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.hero-stat span,
+.battle-meta,
+.battle-tag,
+.badge,
+.ranking-score {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.hero-stat strong {
+  display: block;
+  margin-top: 0.5rem;
+  font-size: 1.25rem;
+}
+
+.section-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(320px, 0.9fr);
+  gap: 1.25rem;
+}
+
+.lower-grid {
+  grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
+}
+
+.section-panel,
+.arena-panel {
+  padding: clamp(1rem, 2.5vw, 1.4rem);
+}
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.section-head.compact {
+  margin-bottom: 0.85rem;
+}
+
+.section-note {
+  max-width: 36ch;
+  margin: 0;
+  text-align: right;
+}
+
+.world-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.world-card,
+.ranking-item,
+.battle-card,
+.champion,
+.empty-state {
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.03));
+}
+
+.world-card {
+  padding: 1rem;
+  display: grid;
+  gap: 0.8rem;
+  min-height: 240px;
+}
+
+.world-thumbs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+
+.world-entry-names {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.world-thumb {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.world-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.world-thumb span {
+  position: absolute;
+  inset: auto 0 0 0;
+  font-size: 0.66rem;
+  padding: 0.22rem 0.28rem;
+  background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.75));
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.world-card header,
+.ranking-item header {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.world-card h4 {
+  font-size: 1.2rem;
+}
+
+.card-meta,
+.ranking-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.pill,
+.badge,
+.battle-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.35rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.world-preview {
+  display: flex;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.world-preview span {
+  padding: 0.45rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(255, 190, 85, 0.1);
+  color: #ffe0aa;
+  font-size: 0.85rem;
+}
+
+.world-card button,
+.button,
+.battle-card {
+  cursor: pointer;
+}
+
+.button {
+  border: 0;
+  border-radius: 999px;
+  padding: 0.9rem 1.2rem;
+  font-weight: 700;
+  transition: transform 180ms ease, opacity 180ms ease, box-shadow 180ms ease;
+}
+
+.button:hover,
+.battle-card:hover,
+.world-card:hover {
+  transform: translateY(-2px);
+}
+
+.button.primary {
+  color: #0a0f18;
+  background: linear-gradient(135deg, var(--accent), #ffd98d);
+  box-shadow: 0 12px 30px rgba(255, 190, 85, 0.25);
+}
+
+.button.secondary {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.button.ghost {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  padding: 0.65rem 0.9rem;
+}
+
+.button.full {
+  width: 100%;
+}
+
+.arena-panel {
+  display: grid;
+  align-content: start;
+  gap: 0.85rem;
+}
+
+.arena-actions {
+  display: flex;
+  gap: 0.55rem;
+  align-items: center;
+}
+
+.empty-state,
+.champion {
+  min-height: 380px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 1.25rem;
+}
+
+.battle.hidden,
+.champion.hidden {
+  display: none;
+}
+
+.battle {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.battle-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.battle-players {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: stretch;
+}
+
+.versus {
+  align-self: center;
+  justify-self: center;
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.battle-card {
+  padding: 1.1rem;
+  min-height: 300px;
+  display: grid;
+  gap: 0.65rem;
+  text-align: left;
+  color: var(--text);
+  position: relative;
+  overflow: hidden;
+}
+
+.battle-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+.battle-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.22), rgba(0, 0, 0, 0.82));
+}
+
+.battle-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.battle-card strong {
+  display: inline-flex;
+  width: fit-content;
+  max-width: 100%;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(4, 9, 18, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+  font-size: clamp(1.25rem, 3vw, 2rem);
+  line-height: 1.05;
+}
+
+.battle-card small {
+  display: inline-flex;
+  width: fit-content;
+  max-width: 100%;
+  padding: 0.3rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(4, 9, 18, 0.46);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+#choiceLeftName,
+#choiceRightName,
+#championName {
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+}
+
+.battle-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.creator-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.creator-form label {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.creator-form .full-span {
+  grid-column: 1 / -1;
+}
+
+.creator-form span {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+input,
+textarea {
+  width: 100%;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(4, 9, 18, 0.65);
+  color: var(--text);
+  padding: 0.95rem 1rem;
+  outline: none;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+input:focus,
+textarea:focus {
+  border-color: rgba(255, 190, 85, 0.6);
+  box-shadow: 0 0 0 4px rgba(255, 190, 85, 0.12);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 160px;
+}
+
+.ranking-list {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.ranking-item {
+  padding: 1rem;
+  display: grid;
+  gap: 0.8rem;
+}
+
+.ranking-item button {
+  margin-top: 0.15rem;
+}
+
+.ranking-item h4 {
+  font-size: 1.08rem;
+}
+
+.ranking-score strong {
+  color: var(--accent-3);
+}
+
+.champion {
+  align-content: center;
+  gap: 0.65rem;
+}
+
+.champion-image {
+  width: min(280px, 72vw);
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.champion h4 {
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+}
+
+.notice {
+  color: #ffcf8a;
+}
+
+body.arena-live {
+  overflow: hidden;
+}
+
+body.arena-live .topbar,
+body.arena-live .hero,
+body.arena-live .section-grid > .section-panel,
+body.arena-live .lower-grid,
+body.arena-live #featured > .panel.section-panel {
+  opacity: 0;
+  pointer-events: none;
+  user-select: none;
+}
+
+body.arena-live #arena.arena-panel {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  max-width: none;
+  border-radius: 0;
+  border: 0;
+  margin: 0;
+  padding: clamp(0.9rem, 2vw, 1.6rem);
+  background:
+    radial-gradient(circle at 12% 10%, rgba(255, 132, 111, 0.2), transparent 30%),
+    radial-gradient(circle at 92% 0%, rgba(123, 224, 195, 0.2), transparent 30%),
+    linear-gradient(140deg, #040915 0%, #0a1226 50%, #0e1a31 100%);
+  z-index: 999;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  align-content: stretch;
+}
+
+body.arena-live .battle {
+  height: 100%;
+  grid-template-rows: auto 1fr auto;
+}
+
+body.arena-live .battle-players {
+  min-height: 0;
+}
+
+body.arena-live .battle-card {
+  min-height: min(66vh, 620px);
+}
+
+body.arena-live .empty-state,
+body.arena-live .champion {
+  min-height: min(70vh, 640px);
+}
+
+@media (max-width: 980px) {
+  .hero,
+  .section-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section-note {
+    text-align: left;
+  }
+
+  .world-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .topbar {
+    align-items: start;
+    flex-direction: column;
+  }
+
+  .logo {
+    width: min(280px, 84vw);
+  }
+
+  .battle-players,
+  .creator-form {
+    grid-template-columns: 1fr;
+  }
+
+  .battle-footer,
+  .section-head {
+    flex-direction: column;
+    align-items: start;
+  }
+
+  .battle-meta {
+    flex-direction: column;
+  }
+
+  .versus {
+    display: none;
+  }
+
+  .world-thumbs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
